@@ -1,0 +1,123 @@
+/* Fichier: dark-theme.css */
+
+/* --- Couleurs de base --- */
+.root {
+    /* Couleur d'arrière-plan principale (noir profond/gris très sombre) */
+    -fx-base: #000000;
+    /* Arrière-plan des éléments de contrôle */
+    -fx-background: #000000;
+    /* Couleur du texte principal (blanc ou gris clair) */
+    -fx-text-fill: #cccccc;
+    /* Couleur de surbrillance (bleu ou vert pour un look tech) */
+    -fx-accent: #6200EE; /* Violet profond */
+    
+    /* Couleur d'arrière-plan des conteneurs comme VBox/HBox */
+    -fx-background-color: -fx-base;
+}
+
+/* --- Styles spécifiques aux contrôles --- */
+
+/* Boutons */
+.button {
+    -fx-text-fill: #cccccc;
+    -fx-background-color: #333333; /* Gris foncé */
+    -fx-border-color: #444444;
+}
+.button:hover {
+    -fx-background-color: #454545;
+}
+.button:pressed {
+    -fx-background-color: -fx-accent;
+}
+
+/* Text Fields et Text Areas */
+.text-field, .text-area {
+    -fx-control-inner-background: #000000;
+    -fx-text-fill: #cccccc;
+    -fx-prompt-text-fill: #888888;
+    -fx-border-color: #444444;
+}
+
+/* Tab Pane */
+.tab-pane {
+    -fx-tab-min-width: 100px;
+    -fx-tab-max-width: 150px;
+    -fx-background-color: -fx-background;
+}
+.tab-header-area {
+    -fx-background-color: #2b2b2b; /* Un peu plus clair que le fond */
+}
+.tab {
+    -fx-background-color: #3c3c3c;
+}
+.tab:selected {
+    -fx-background-color: -fx-accent;
+    -fx-text-fill: white;
+}
+.tab:selected .tab-label {
+    -fx-text-fill: white;
+}
+.tab .tab-label {
+    -fx-text-fill: #cccccc;
+}
+
+/* TableView */
+.table-view {
+    /* Couleur de base et d'arrière-plan de la zone de la table */
+    -fx-base: #000000;
+    -fx-background-color: -fx-base;
+    -fx-text-fill: #ffffff;
+}
+
+/* Fond des lignes normales */
+.table-row-cell {
+    -fx-background-color: -fx-base; /* Force toutes les lignes à la couleur de base (#000000) */
+	-fx-text-fill: #cccccc;
+}
+
+/* Fond des lignes paires et impaires (au cas où elles seraient définies séparément) */
+/* Supprime l'alternance de couleur qui pourrait créer du gris */
+.table-row-cell:odd {
+    -fx-background-color: -fx-base;
+}
+.table-row-cell:even {
+    -fx-background-color: -fx-base;
+}
+
+/* Fond des cellules individuelles */
+.table-view .table-cell {
+    -fx-background-color: transparent; /* Permet de voir le fond de la ligne */
+    -fx-border-color: #1a1a1a; /* Rendre les bordures très sombres, mais pas invisibles */
+	-fx-text-fill: #cccccc;
+	-fx-font-weight: bold;
+}
+
+/* Couleur de la ligne sélectionnée (Gardez la pourpre pour le contraste) */
+.table-row-cell:selected {
+    -fx-background-color: -fx-accent; /* Utilise la couleur d'accentuation (violet) */
+}
+
+/* Slider */
+.slider .track {
+    -fx-background-color: #555555;
+}
+.slider .thumb {
+    -fx-background-color: -fx-accent;
+}
+
+/* Slider de progression */
+#progressSlider .track {
+    -fx-background-color: #333333; /* Fond gris foncé */
+}
+#progressSlider .thumb {
+    -fx-background-color: -fx-accent; /* Le point est violet (couleur d'accentuation) */
+}
+
+/* ProgressBar */
+.progress-bar {
+    -fx-box-border: #444444;
+    -fx-background-color: #333333;
+}
+.progress-bar .bar {
+    -fx-background-color: linear-gradient(to right, derive(-fx-accent, 30%), -fx-accent);
+}
